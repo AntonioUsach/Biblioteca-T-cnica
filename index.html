@@ -1152,19 +1152,16 @@
       }
 
       try {
-        const res = await fetch(GAS_API_URL, {
+        await fetch(GAS_API_URL, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ ...newDoc, ...filePayload }),
         });
-        const result = await res.json();
-        if (result && result.status === 'ok') {
-          if (result.id) newDoc.id = Number(result.id);
-          if (result.driveUrl) newDoc.driveUrl = result.driveUrl;
-          showToast(`Documento "${newDoc.code}" guardado en Google Drive`);
-        } else {
-          showToast(`Guardado localmente: "${newDoc.code}"`);
-        }
+        showToast(`Documento "${newDoc.code}" enviado a Google Drive`);
+        setTimeout(() => {
+          loadDocumentsFromCloud();
+        }, 2500);
       } catch (err) {
         console.warn('No se pudo conectar con Google Apps Script:', err);
         showToast(`Guardado localmente (sin conexión a Drive): "${newDoc.code}"`);
