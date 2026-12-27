@@ -87,25 +87,24 @@ Terminal Graneles del Norte · NubeDoc
 <span class="inline-block px-3 py-1 rounded-full bg-lavenderPastel-bg text-lavenderPastel-text text-xs font-semibold mb-3">
 Acceso Interno
 </span>
-<h2 class="text-xl sm:text-2xl font-bold text-ink">Registro de Usuario TGN</h2>
+<h2 class="text-xl sm:text-2xl font-bold text-ink">Iniciar sesión — TGN</h2>
 <p class="text-sm text-inkMuted mt-1">
-Identifícate con tu nombre y correo corporativo para ingresar y consultar la documentación.
+Ingresa con tu correo corporativo y contraseña asignada según tu perfil.
 </p>
 </div>
 
 <form id="login-form" class="space-y-4">
 <div>
-<label for="user-name" class="block text-xs font-semibold text-ink mb-1.5">Nombre y apellido</label>
-<input id="user-name" type="text" required placeholder="Ej. Juan Pérez" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream text-sm text-ink focus:outline-none focus:ring-2 focus:ring-skyPastel-bg" />
+<label for="user-email" class="block text-xs font-semibold text-ink mb-1.5">Correo corporativo</label>
+<input id="user-email" type="email" required placeholder="usuario@tgn.cl" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream text-sm text-ink focus:outline-none focus:ring-2 focus:ring-skyPastel-bg" />
 </div>
 <div>
-<label for="user-email" class="block text-xs font-semibold text-ink mb-1.5">Correo / Usuario TGN</label>
-<input id="user-email" type="email" required placeholder="nombre@tgn.cl" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream text-sm text-ink focus:outline-none focus:ring-2 focus:ring-skyPastel-bg" />
+<label for="user-password" class="block text-xs font-semibold text-ink mb-1.5">Contraseña</label>
+<input id="user-password" type="password" required placeholder="•••••" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream text-sm text-ink focus:outline-none focus:ring-2 focus:ring-skyPastel-bg" />
 </div>
-<div>
-<label for="user-area" class="block text-xs font-semibold text-ink mb-1.5">Área o cargo (opcional)</label>
-<input id="user-area" type="text" placeholder="Ej. Mantención / Operaciones" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream text-sm text-ink focus:outline-none focus:ring-2 focus:ring-skyPastel-bg" />
-</div>
+<p id="login-error" class="hidden px-3.5 py-2 rounded-xl bg-rosePastel-bg text-rosePastel-text text-xs font-semibold">
+Correo o contraseña incorrectos.
+</p>
 <button type="submit" class="w-full py-3 rounded-xl bg-skyPastel-bg text-skyPastel-text text-sm font-semibold hover:brightness-95 transition">
 Ingresar a la Biblioteca Técnica →
 </button>
@@ -133,13 +132,19 @@ Ingresar a la Biblioteca Técnica →
 </div>
 </div>
 
-<div class="flex items-center gap-2">
+<div class="flex flex-wrap items-center gap-2">
+<button id="hub-manage-catalogs-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-lavenderPastel-bg text-lavenderPastel-text text-xs font-semibold hover:brightness-95 transition">
+⚙ Listas técnicas
+</button>
 <button id="hub-create-doc-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-mintPastel-bg text-mintPastel-text text-xs font-semibold hover:brightness-95 transition">
 + Nuevo documento
 </button>
 <button type="button" class="theme-toggle-btn inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-borderSoft text-xs font-semibold text-ink hover:bg-cream transition">
 <span class="theme-icon">🌙</span>
 <span class="theme-label hidden sm:inline">Modo nocturno</span>
+</button>
+<button id="hub-logout-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-borderSoft text-xs font-semibold text-inkMuted hover:text-ink hover:bg-cream transition">
+Cerrar sesión
 </button>
 </div>
 </header>
@@ -187,17 +192,16 @@ Elige una categoría principal para acceder a sus secciones y documentos.
 <input id="search-input" type="search" placeholder="Buscar por nombre, código o etiqueta..." class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-skyPastel-bg" />
 </div>
 
-<!-- Modo apertura y acciones -->
+<!-- Acciones -->
 <div class="flex items-center gap-2">
-<div class="hidden sm:inline-flex items-center p-1 rounded-xl bg-white border border-borderSoft text-xs font-semibold">
-<button id="mode-tab-btn" type="button" class="px-2.5 py-1 rounded-lg transition">Nueva pestaña ↗</button>
-<button id="mode-inline-btn" type="button" class="px-2.5 py-1 rounded-lg transition">Misma página</button>
-</div>
 <button id="app-create-doc-btn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-mintPastel-bg text-mintPastel-text text-xs font-semibold hover:brightness-95 transition">
 + Nuevo
 </button>
 <button type="button" class="theme-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white border border-borderSoft text-xs font-semibold text-ink hover:bg-cream transition" title="Cambiar modo diurno/nocturno">
 <span class="theme-icon">🌙</span>
+</button>
+<button id="app-logout-btn" type="button" class="px-2.5 py-2 rounded-xl bg-white border border-borderSoft text-xs font-semibold text-inkMuted hover:text-ink hover:bg-cream transition" title="Cerrar sesión">
+Salir
 </button>
 </div>
 </div>
@@ -209,10 +213,15 @@ Elige una categoría principal para acceder a sus secciones y documentos.
 <!-- Chips de categoría -->
 <div id="category-chips" class="flex items-center gap-2 overflow-x-auto pb-2 mb-4"></div>
 
+<!-- Aviso sobre visualización y descarga -->
+<div class="mb-4 px-4 py-3 rounded-2xl bg-skyPastel-bg/45 border border-skyPastel-bg text-skyPastel-text text-xs sm:text-sm">
+Si no es posible ver el documento, lo mas probable es porque pesa demasiado para el visualizador, en ese caso solo debe descargarlo para verlo
+</div>
+
 <!-- Barra de filtros en cascada -->
 <div class="bg-white border border-borderSoft rounded-2xl p-4 mb-5 shadow-sm">
 <div class="flex items-center justify-between gap-2 mb-3">
-<p class="text-xs font-semibold uppercase tracking-wide text-inkMuted">Filtros por parámetros (en cascada)</p>
+<p class="text-xs font-semibold uppercase tracking-wide text-inkMuted">Filtros</p>
 <button id="clear-filters-btn" type="button" class="text-xs font-semibold text-skyPastel-text hover:underline">
 Limpiar filtros
 </button>
@@ -351,18 +360,26 @@ Completa los datos para registrar el documento y guardarlo en la nube.
 </div>
 </div>
 
-<div id="tech-fields-group" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div id="tech-fields-group" class="space-y-2">
+<div class="flex items-center justify-between gap-2">
+<p class="text-xs text-inkMuted">Selecciona valores de las listas creadas por el Administrador.</p>
+<button id="create-manage-catalogs-btn" type="button" class="hidden text-xs font-semibold text-skyPastel-text hover:underline">
+⚙ Administrar listas
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
 <div>
 <label for="new-doc-sector" class="block text-xs font-semibold text-ink mb-1">Equipo o sector *</label>
-<input id="new-doc-sector" type="text" required placeholder="Ej. Cinta CT-01" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream text-sm text-ink" />
+<select id="new-doc-sector" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream text-sm text-ink"></select>
 </div>
 <div>
 <label for="new-doc-type" class="block text-xs font-semibold text-ink mb-1">Tipo de documento *</label>
-<input id="new-doc-type" type="text" required placeholder="Ej. Manual" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream text-sm text-ink" />
+<select id="new-doc-type" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream text-sm text-ink"></select>
 </div>
 <div>
 <label for="new-doc-part" class="block text-xs font-semibold text-ink mb-1">Parte del equipo *</label>
-<input id="new-doc-part" type="text" required placeholder="Ej. Motriz" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream text-sm text-ink" />
+<select id="new-doc-part" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream text-sm text-ink"></select>
+</div>
 </div>
 </div>
 
@@ -395,6 +412,68 @@ Guardar documento
 </main>
 </section>
 
+<!-- ======================================================= -->
+<!-- 6. PANTALLA DE ADMINISTRACIÓN DE LISTAS (SOLO ADMIN) -->
+<!-- ======================================================= -->
+<section id="catalog-screen" class="hidden min-h-screen flex flex-col bg-cream">
+<header class="bg-header border-b border-headerBorder px-4 sm:px-6 py-3 flex items-center justify-between gap-3 sticky top-0 z-20">
+<div class="flex items-center gap-3">
+<button id="catalog-back-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-borderSoft text-xs font-semibold text-ink hover:bg-cream transition">
+← Retroceder
+</button>
+<div class="tgn-logo-frame h-11 sm:h-12">
+<img src="Logo TGN_Color.png" alt="Logo TGN" class="tgn-logo-img h-7 sm:h-8 w-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+<span class="hidden text-sm font-bold text-[#1E3A5F]">TGN</span>
+</div>
+</div>
+<button type="button" class="theme-toggle-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-borderSoft text-xs font-semibold text-ink hover:bg-cream transition">
+<span class="theme-icon">🌙</span>
+<span class="theme-label hidden sm:inline">Modo nocturno</span>
+</button>
+</header>
+
+<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+<div class="mb-6">
+<span class="inline-block px-3 py-1 rounded-full bg-lavenderPastel-bg text-lavenderPastel-text text-xs font-semibold mb-2">
+Panel de Administrador
+</span>
+<h2 class="text-2xl font-bold text-ink">Administrar listas técnicas</h2>
+<p class="text-sm text-inkMuted mt-1">
+Crea o elimina opciones para los menús desplegables de Equipo o sector, Tipo de documento y Parte del equipo.
+</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-white border border-borderSoft rounded-2xl p-5 shadow-sm flex flex-col">
+<h3 class="text-base font-semibold text-ink mb-3">Equipos o sectores</h3>
+<form id="add-sector-form" class="flex gap-2 mb-4">
+<input id="input-new-sector" type="text" required placeholder="Ej. Cinta CT-02" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-borderSoft bg-cream text-xs sm:text-sm text-ink" />
+<button type="submit" class="px-3 py-2 rounded-xl bg-skyPastel-bg text-skyPastel-text text-xs font-semibold hover:brightness-95 shrink-0">+ Agregar</button>
+</form>
+<ul id="catalog-sector-list" class="space-y-3 text-sm"></ul>
+</div>
+
+<div class="bg-white border border-borderSoft rounded-2xl p-5 shadow-sm flex flex-col">
+<h3 class="text-base font-semibold text-ink mb-3">Tipos de documento</h3>
+<form id="add-type-form" class="flex gap-2 mb-4">
+<input id="input-new-type" type="text" required placeholder="Ej. Ficha Técnica" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-borderSoft bg-cream text-xs sm:text-sm text-ink" />
+<button type="submit" class="px-3 py-2 rounded-xl bg-skyPastel-bg text-skyPastel-text text-xs font-semibold hover:brightness-95 shrink-0">+ Agregar</button>
+</form>
+<ul id="catalog-type-list" class="space-y-3 text-sm"></ul>
+</div>
+
+<div class="bg-white border border-borderSoft rounded-2xl p-5 shadow-sm flex flex-col">
+<h3 class="text-base font-semibold text-ink mb-3">Partes del equipo</h3>
+<form id="add-part-form" class="flex gap-2 mb-4">
+<input id="input-new-part" type="text" required placeholder="Ej. Reductor" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-borderSoft bg-cream text-xs sm:text-sm text-ink" />
+<button type="submit" class="px-3 py-2 rounded-xl bg-skyPastel-bg text-skyPastel-text text-xs font-semibold hover:brightness-95 shrink-0">+ Agregar</button>
+</form>
+<ul id="catalog-part-list" class="space-y-3 text-sm"></ul>
+</div>
+</div>
+</main>
+</section>
+
 <!-- Toast de notificaciones -->
 <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-ink text-white text-xs sm:text-sm font-medium shadow-lg transition-opacity"></div>
 
@@ -414,7 +493,7 @@ title: 'Biblioteca técnica',
 description: 'Planos, manuales, catálogos técnicos y documentación de equipos.',
 note: 'En Biblioteca técnica encontrarás documentación como planos, manuales, hojas de especificaciones e información de mantenimiento.',
 colorClass: 'bg-skyPastel-bg text-skyPastel-text',
-subitems: ['Terminal Descarga', 'Terminal Embarque', 'Bodega IM', 'Infraestructura'],
+subitems: ['Terminal Descarga', 'Terminal Embarque', 'Infraestructura', 'Bodega IM'],
 },
 ];
 
@@ -426,15 +505,30 @@ const DOCUMENTS = [
 { id: 2, code: 'TEC-TD-002', title: 'Plano Eléctrico Tablero CT-01', category: 'Terminal Descarga', format: 'DWG', size: '6.8 MB', updated: '04 Nov 2026', sector: 'Cinta CT-01', docType: 'Plano', part: 'Control Eléctrico', summary: 'Esquema unifilar y planos de control eléctrico del tablero principal de Cinta CT-01.', badgeColor: 'bg-skyPastel-bg text-skyPastel-text', driveUrl: '' },
 { id: 3, code: 'TEC-TE-001', title: 'Manual Shiploader SL-01', category: 'Terminal Embarque', format: 'PDF', size: '8.5 MB', updated: '28 Oct 2026', sector: 'Shiploader', docType: 'Manual', part: 'Pluma / Telescopio', summary: 'Guía de operación y mantenimiento del sistema de levante y extensión telescópica del Shiploader.', badgeColor: 'bg-skyPastel-bg text-skyPastel-text', driveUrl: '' },
 { id: 4, code: 'TEC-BM-001', title: 'Plano Estructural Bodega IM', category: 'Bodega IM', format: 'PDF', size: '5.1 MB', updated: '19 Oct 2026', sector: 'Bodega IM', docType: 'Plano', part: 'Techumbre', summary: 'Planos de planta y elevación estructural de la Bodega IM.', badgeColor: 'bg-skyPastel-bg text-skyPastel-text', driveUrl: '' },
-{ id: 5, code: 'TEC-IN-001', title: 'Informe Inspección Muelle Norte', category: 'Infraestructura', format: 'PDF', size: '3.4 MB', updated: '02 Oct 2026', sector: 'Muelle', docType: 'Informe', part: 'Pilotes', summary: 'Resultados de inspección estructural y recomendaciones de mantenimiento preventivo en muelle.', badgeColor: 'bg-skyPastel-bg text-skyPastel-text', driveUrl: '' },
+{ id: 5, code: 'TEC-IN-001', title: 'Informe Inspección Muelle Norte', category: 'Infraestructura', format: 'PDF', size: '3.4 MB', updated: '02 Oct 2026', sector: 'Muelle', docType: 'Información', part: 'Pilotes', summary: 'Resultados de inspección estructural y recomendaciones de mantenimiento preventivo en muelle.', badgeColor: 'bg-skyPastel-bg text-skyPastel-text', driveUrl: '' },
 ];
 
 // Estado de la app
+const USERS = [
+{ name: 'Antonio', email: 'antonio@tgn.cl', password: '12345', role: 'admin', roleLabel: 'Administrador' },
+{ name: 'Maluenda', email: 'maluenda@tgn.cl', password: '12345', role: 'supervisor', roleLabel: 'Supervisor' },
+{ name: 'Sara', email: 'sara@tgn.cl', password: '12345', role: 'tecnico', roleLabel: 'Técnico' },
+];
+
+const CATALOG_VERSION = 2;
+const DEFAULT_CATALOGS = {
+version: CATALOG_VERSION,
+sectors: ['Cinta CT-01', 'Shiploader', 'Bodega IM', 'Muelle'],
+docTypes: ['Información', 'Manual', 'Plano', 'Memoria de Calculo'],
+parts: ['Motriz', 'Control Eléctrico', 'Pluma / Telescopio', 'Techumbre', 'Pilotes'],
+};
+
 let openMode = 'tab'; // 'tab' | 'inline'
 let activeCategory = 'Todos';
 let selectedDoc = null;
 let currentZoom = 100;
 let lastScreenBeforeCreate = 'hub';
+let lastScreenBeforeCatalog = 'hub';
 let activeHubSection = null;
 
 // Referencias DOM
@@ -443,6 +537,7 @@ const elLogin = document.getElementById('login-screen');
 const elHub = document.getElementById('hub-screen');
 const elApp = document.getElementById('app-screen');
 const elCreate = document.getElementById('create-screen');
+const elCatalog = document.getElementById('catalog-screen');
 
 const elWelcomeDocCount = document.getElementById('welcome-doc-count');
 const elHubUserBadge = document.getElementById('hub-user-badge');
@@ -453,8 +548,6 @@ const elHubMainGrid = document.getElementById('hub-main-grid');
 const elHubSubGrid = document.getElementById('hub-sub-grid');
 
 const elSearch = document.getElementById('search-input');
-const elModeTabBtn = document.getElementById('mode-tab-btn');
-const elModeInlineBtn = document.getElementById('mode-inline-btn');
 const elCategoryChips = document.getElementById('category-chips');
 const elFilterSector = document.getElementById('filter-sector');
 const elFilterType = document.getElementById('filter-type');
@@ -491,7 +584,7 @@ toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
 
 // Navegación entre pantallas
 function showOnly(target) {
-[elWelcome, elLogin, elHub, elApp, elCreate].forEach((el) => el.classList.add('hidden'));
+[elWelcome, elLogin, elHub, elApp, elCreate, elCatalog].forEach((el) => el.classList.add('hidden'));
 target.classList.remove('hidden');
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -508,38 +601,91 @@ document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
 btn.addEventListener('click', () => applyTheme(!document.body.classList.contains('dark-mode')));
 });
 
-// Usuario TGN
+// Usuario TGN y Permisos
 function getSavedUser() {
 try {
-return JSON.parse(localStorage.getItem('nubedoc_tgn_user') || 'null');
+const saved = JSON.parse(localStorage.getItem('nubedoc_tgn_user') || 'null');
+if (!saved || !saved.email) return null;
+const matched = USERS.find((u) => u.email.toLowerCase() === String(saved.email).toLowerCase());
+return matched ? { name: matched.name, email: matched.email, role: matched.role, roleLabel: matched.roleLabel } : null;
 } catch {
 return null;
 }
 }
 
+function isAdminUser() {
+const u = getSavedUser();
+return Boolean(u && u.role === 'admin');
+}
+
+function canUploadDocs() {
+const u = getSavedUser();
+return Boolean(u && (u.role === 'admin' || u.role === 'supervisor'));
+}
+
+function applyRolePermissions() {
+const u = getSavedUser();
+const admin = isAdminUser();
+const uploader = canUploadDocs();
+
+if (u) {
+elHubUserBadge.textContent = `${u.name} · ${u.roleLabel}`;
+} else {
+elHubUserBadge.textContent = 'Sin sesión';
+}
+
+document.getElementById('hub-manage-catalogs-btn').classList.toggle('hidden', !admin);
+document.getElementById('create-manage-catalogs-btn').classList.toggle('hidden', !admin);
+document.getElementById('hub-create-doc-btn').classList.toggle('hidden', !uploader);
+document.getElementById('app-create-doc-btn').classList.toggle('hidden', !uploader);
+}
+
+function logoutUser() {
+localStorage.removeItem('nubedoc_tgn_user');
+document.getElementById('login-form').reset();
+document.getElementById('login-error').classList.add('hidden');
+showToast('Sesión cerrada');
+showOnly(elLogin);
+}
+
 // Eventos de Bienvenida y Login
 document.getElementById('enter-library-btn').addEventListener('click', () => {
 const user = getSavedUser();
-if (user && user.name) {
-elHubUserBadge.textContent = `${user.name} · ${user.email}`;
+if (user) {
+applyRolePermissions();
 openHub();
 } else {
+document.getElementById('login-error').classList.add('hidden');
 showOnly(elLogin);
 }
 });
 
 document.getElementById('login-back-btn').addEventListener('click', () => showOnly(elWelcome));
+document.getElementById('hub-logout-btn').addEventListener('click', logoutUser);
+document.getElementById('app-logout-btn').addEventListener('click', logoutUser);
 
 document.getElementById('login-form').addEventListener('submit', (e) => {
 e.preventDefault();
-const user = {
-name: document.getElementById('user-name').value.trim(),
-email: document.getElementById('user-email').value.trim(),
-area: document.getElementById('user-area').value.trim(),
+const emailInput = document.getElementById('user-email').value.trim().toLowerCase();
+const passInput = document.getElementById('user-password').value;
+const elErr = document.getElementById('login-error');
+
+const matched = USERS.find((u) => u.email.toLowerCase() === emailInput && u.password === passInput);
+if (!matched) {
+elErr.classList.remove('hidden');
+return;
+}
+
+elErr.classList.add('hidden');
+const sessionUser = {
+name: matched.name,
+email: matched.email,
+role: matched.role,
+roleLabel: matched.roleLabel,
 };
-localStorage.setItem('nubedoc_tgn_user', JSON.stringify(user));
-elHubUserBadge.textContent = `${user.name} · ${user.email}`;
-showToast(`Bienvenido, ${user.name}`);
+localStorage.setItem('nubedoc_tgn_user', JSON.stringify(sessionUser));
+applyRolePermissions();
+showToast(`Bienvenido, ${matched.name} (${matched.roleLabel})`);
 openHub();
 });
 
@@ -688,24 +834,7 @@ renderDocuments();
 
 elSearch.addEventListener('input', renderDocuments);
 
-// Selector modo apertura
-function updateModeButtons() {
-if (openMode === 'tab') {
-elModeTabBtn.className = 'px-2.5 py-1 rounded-lg bg-skyPastel-bg text-skyPastel-text transition';
-elModeInlineBtn.className = 'px-2.5 py-1 rounded-lg text-inkMuted hover:text-ink transition';
-} else {
-elModeInlineBtn.className = 'px-2.5 py-1 rounded-lg bg-skyPastel-bg text-skyPastel-text transition';
-elModeTabBtn.className = 'px-2.5 py-1 rounded-lg text-inkMuted hover:text-ink transition';
-}
-}
-elModeTabBtn.addEventListener('click', () => {
-openMode = 'tab';
-updateModeButtons();
-});
-elModeInlineBtn.addEventListener('click', () => {
-openMode = 'inline';
-updateModeButtons();
-});
+// Apertura por defecto en nueva pestaña
 
 // Abrir documento en nueva pestaña (Drive real o respaldo)
 function openDocInNewTab(doc) {
@@ -758,8 +887,39 @@ currentZoom = Math.max(70, currentZoom - 10);
 elZoomLevel.textContent = `${currentZoom}%`;
 elPreviewSheet.style.transform = `scale(${currentZoom / 100})`;
 });
+// Descargar documento (Drive directo o resumen HTML de respaldo)
+function getDriveDownloadUrl(url) {
+if (!url || !/^https?:\/\//i.test(url)) return '';
+const matchFile = url.match(/\/file\/d\/([^/]+)/i) || url.match(/[?&]id=([^&]+)/i);
+if (matchFile && matchFile[1]) {
+return `https://drive.google.com/uc?export=download&id=${matchFile[1]}`;
+}
+return url;
+}
+
+function downloadDocument(doc) {
+if (!doc) return;
+const dlUrl = getDriveDownloadUrl(doc.driveUrl);
+if (dlUrl) {
+window.open(dlUrl, '_blank', 'noopener,noreferrer');
+showToast(`Descargando "${doc.title}" desde Google Drive...`);
+return;
+}
+const htmlContent = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${doc.title}</title></head><body style="font-family:Inter,sans-serif;background:#FBF9F6;color:#1F242D;padding:40px;max-width:720px;margin:auto;"><div style="background:#fff;border:1px solid #E6E2EC;border-radius:16px;padding:32px;"><p style="font-size:12px;color:#5A6270;margin:0 0 8px;">${doc.code} · ${doc.category} · ${doc.format} (${doc.size})</p><h1 style="margin:0 0 16px;font-size:24px;">${doc.title}</h1><p style="line-height:1.6;color:#5A6270;">${doc.summary}</p><hr style="border:none;border-top:1px solid #E6E2EC;margin:24px 0;"><p style="font-size:13px;color:#5A6270;">Actualizado el ${doc.updated}.</p></div></body></html>`;
+const blob = new Blob([htmlContent], { type: 'text/html' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `${doc.code || 'documento'}.html`;
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(() => URL.revokeObjectURL(url), 1000);
+showToast(`Descargando "${doc.code}"...`);
+}
+
 document.getElementById('preview-download-btn').addEventListener('click', () => {
-if (selectedDoc) showToast(`Descargando copia de "${selectedDoc.code}"...`);
+if (selectedDoc) downloadDocument(selectedDoc);
 });
 
 // Renderizar listado de documentos
@@ -810,12 +970,12 @@ ${doc.format}
 </div>
 </div>
 </div>
-<div class="flex items-center gap-2 shrink-0">
+<div class="flex flex-wrap items-center gap-2 shrink-0">
 <button type="button" data-action="open" data-id="${doc.id}" class="px-3.5 py-2 rounded-xl bg-skyPastel-bg text-skyPastel-text text-xs font-semibold hover:brightness-95 transition">
-${openMode === 'tab' ? 'Abrir ↗' : 'Ver aquí'}
+Abrir ↗
 </button>
-<button type="button" data-action="secondary" data-id="${doc.id}" class="px-3 py-2 rounded-xl bg-white border border-borderSoft text-ink text-xs font-semibold hover:bg-cream transition">
-${openMode === 'tab' ? 'Vista previa' : 'Pestaña ↗'}
+<button type="button" data-action="download" data-id="${doc.id}" class="px-3 py-2 rounded-xl bg-mintPastel-bg text-mintPastel-text text-xs font-semibold hover:brightness-95 transition">
+Descargar
 </button>
 </div>
 </article>
@@ -827,10 +987,11 @@ elDocList.querySelectorAll('button[data-action]').forEach((btn) => {
 btn.addEventListener('click', () => {
 const doc = DOCUMENTS.find((d) => d.id === Number(btn.dataset.id));
 if (!doc) return;
-const isPrimary = btn.dataset.action === 'open';
-const shouldOpenTab = (openMode === 'tab' && isPrimary) || (openMode === 'inline' && !isPrimary);
-if (shouldOpenTab) openDocInNewTab(doc);
-else openInlinePreview(doc);
+if (btn.dataset.action === 'download') {
+downloadDocument(doc);
+return;
+}
+openDocInNewTab(doc);
 });
 });
 }
@@ -843,6 +1004,13 @@ const CODE_PREFIX_MAP = {
 'Infraestructura': 'TEC-IN',
 };
 
+const DOC_TYPE_PREFIX_MAP = {
+'Información': 'INF',
+'Manual': 'MAN',
+'Plano': 'PLA',
+'Memoria de Calculo': 'MC',
+};
+
 const elTechFieldsGroup = document.getElementById('tech-fields-group');
 const elNewDocCode = document.getElementById('new-doc-code');
 const elNewDocFormat = document.getElementById('new-doc-format');
@@ -851,8 +1019,21 @@ const elNewDocSector = document.getElementById('new-doc-sector');
 const elNewDocType = document.getElementById('new-doc-type');
 const elNewDocPart = document.getElementById('new-doc-part');
 
-function generateNextCode(category) {
-const prefix = CODE_PREFIX_MAP[category] || 'DOC-GEN';
+function getDocTypePrefix(docType) {
+if (!docType) return 'DOC';
+if (DOC_TYPE_PREFIX_MAP[docType]) return DOC_TYPE_PREFIX_MAP[docType];
+const clean = String(docType)
+.normalize('NFD')
+.replace(/[\u0300-\u036f]/g, '')
+.replace(/[^a-zA-Z0-9]/g, '')
+.toUpperCase();
+return clean.slice(0, 3) || 'DOC';
+}
+
+function generateNextCode(category, docType = '') {
+const catPrefix = CODE_PREFIX_MAP[category] || 'TEC-GEN';
+const typePrefix = docType ? getDocTypePrefix(docType) : '';
+const prefix = typePrefix ? `${catPrefix}-${typePrefix}` : catPrefix;
 const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(`^${escaped}-(\\d+)$`, 'i');
 let maxNum = 0;
@@ -864,6 +1045,10 @@ if (num > maxNum) maxNum = num;
 }
 });
 return `${prefix}-${String(maxNum + 1).padStart(3, '0')}`;
+}
+
+function updateNewDocCode() {
+elNewDocCode.value = generateNextCode(elNewDocCategory.value, elNewDocType.value);
 }
 
 function detectFileFormat(fileName) {
@@ -893,14 +1078,142 @@ rar: 'RAR',
 return map[ext] || ext.toUpperCase().slice(0, 4);
 }
 
+// Gestión de catálogos técnicos (solo Administrador crea/elimina)
+function getCatalogs() {
+try {
+const saved = JSON.parse(localStorage.getItem('nubedoc_tgn_catalogs') || 'null');
+if (saved && saved.version === CATALOG_VERSION && Array.isArray(saved.sectors) && Array.isArray(saved.docTypes) && Array.isArray(saved.parts)) {
+return saved;
+}
+} catch {}
+const initial = {
+version: CATALOG_VERSION,
+sectors: [...DEFAULT_CATALOGS.sectors],
+docTypes: [...DEFAULT_CATALOGS.docTypes],
+parts: [...DEFAULT_CATALOGS.parts],
+};
+localStorage.setItem('nubedoc_tgn_catalogs', JSON.stringify(initial));
+return initial;
+}
+
+function saveCatalogs(catalogs) {
+localStorage.setItem('nubedoc_tgn_catalogs', JSON.stringify(catalogs));
+}
+
+function syncCatalogsFromDocs(docs) {
+const catalogs = getCatalogs();
+let changed = false;
+docs.forEach((d) => {
+if (d.sector && !catalogs.sectors.includes(d.sector)) { catalogs.sectors.push(d.sector); changed = true; }
+if (d.docType && !catalogs.docTypes.includes(d.docType)) { catalogs.docTypes.push(d.docType); changed = true; }
+if (d.part && !catalogs.parts.includes(d.part)) { catalogs.parts.push(d.part); changed = true; }
+});
+if (changed) saveCatalogs(catalogs);
+}
+
+function populateCreateCatalogSelects() {
+const catalogs = getCatalogs();
+const fill = (selectEl, items, emptyLabel) => {
+const sorted = [...items].sort((a, b) => a.localeCompare(b, 'es'));
+if (sorted.length === 0) {
+selectEl.innerHTML = `<option value="">${emptyLabel}</option>`;
+} else {
+selectEl.innerHTML = sorted.map((v) => `<option value="${v}">${v}</option>`).join('');
+}
+};
+fill(elNewDocSector, catalogs.sectors, 'Sin equipos creados');
+fill(elNewDocType, catalogs.docTypes, 'Sin tipos creados');
+fill(elNewDocPart, catalogs.parts, 'Sin partes creadas');
+}
+
+function renderCatalogManager() {
+const catalogs = getCatalogs();
+const renderList = (ulId, key) => {
+const ul = document.getElementById(ulId);
+const items = catalogs[key] || [];
+if (items.length === 0) {
+ul.innerHTML = '<li class="text-xs text-inkMuted">No hay elementos registrados.</li>';
+return;
+}
+ul.innerHTML = items.map((item, idx) => `
+<li class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cream border border-borderSoft">
+<span class="text-xs sm:text-sm text-ink truncate">${item}</span>
+<button type="button" data-cat-key="${key}" data-cat-idx="${idx}" class="px-2 py-0.5 rounded-lg bg-rosePastel-bg text-rosePastel-text text-xs font-semibold hover:brightness-95" title="Eliminar">✕</button>
+</li>
+`).join('');
+
+ul.querySelectorAll('button[data-cat-key]').forEach((btn) => {
+btn.addEventListener('click', () => {
+const current = getCatalogs();
+const k = btn.dataset.catKey;
+const i = Number(btn.dataset.catIdx);
+const removed = current[k].splice(i, 1);
+saveCatalogs(current);
+renderCatalogManager();
+populateCreateCatalogSelects();
+showToast(`Eliminado: "${removed[0]}"`);
+});
+});
+};
+
+renderList('catalog-sector-list', 'sectors');
+renderList('catalog-type-list', 'docTypes');
+renderList('catalog-part-list', 'parts');
+}
+
+function openCatalogScreen(from = 'hub') {
+if (!isAdminUser()) {
+showToast('Solo el Administrador puede administrar las listas técnicas.');
+return;
+}
+lastScreenBeforeCatalog = from;
+renderCatalogManager();
+showOnly(elCatalog);
+}
+
+function bindCatalogForm(formId, inputId, key, label) {
+document.getElementById(formId).addEventListener('submit', (e) => {
+e.preventDefault();
+if (!isAdminUser()) return;
+const input = document.getElementById(inputId);
+const val = input.value.trim();
+if (!val) return;
+const catalogs = getCatalogs();
+if (catalogs[key].some((item) => item.toLowerCase() === val.toLowerCase())) {
+showToast(`"${val}" ya existe en ${label}.`);
+return;
+}
+catalogs[key].push(val);
+saveCatalogs(catalogs);
+input.value = '';
+renderCatalogManager();
+populateCreateCatalogSelects();
+showToast(`Agregado a ${label}: "${val}"`);
+});
+}
+
+bindCatalogForm('add-sector-form', 'input-new-sector', 'sectors', 'Equipos o sectores');
+bindCatalogForm('add-type-form', 'input-new-type', 'docTypes', 'Tipos de documento');
+bindCatalogForm('add-part-form', 'input-new-part', 'parts', 'Partes del equipo');
+
+document.getElementById('hub-manage-catalogs-btn').addEventListener('click', () => openCatalogScreen('hub'));
+document.getElementById('create-manage-catalogs-btn').addEventListener('click', () => openCatalogScreen('create'));
+document.getElementById('catalog-back-btn').addEventListener('click', () => {
+if (lastScreenBeforeCatalog === 'create') {
+populateCreateCatalogSelects();
+showOnly(elCreate);
+} else {
+openHub();
+}
+});
+
 function updateCreateDynamicFields() {
 const isTech = elNewDocArea.value === 'biblioteca-tecnica';
 elTechFieldsGroup.classList.toggle('hidden', !isTech);
-[elNewDocSector, elNewDocType, elNewDocPart].forEach((input) => {
-input.required = isTech;
-if (!isTech) input.value = '';
+[elNewDocSector, elNewDocType, elNewDocPart].forEach((selectEl) => {
+selectEl.required = isTech;
 });
-elNewDocCode.value = generateNextCode(elNewDocCategory.value);
+updateNewDocCode();
 }
 
 function populateCreateAreaSelects() {
@@ -913,19 +1226,25 @@ elNewDocCategory.innerHTML = sec.subitems.map((sub) => `<option value="${sub}">$
 updateCreateDynamicFields();
 }
 elNewDocArea.addEventListener('change', updateCreateSubcategories);
-elNewDocCategory.addEventListener('change', () => {
-elNewDocCode.value = generateNextCode(elNewDocCategory.value);
-});
+elNewDocCategory.addEventListener('change', updateNewDocCode);
+elNewDocType.addEventListener('change', updateNewDocCode);
 elNewDocFile.addEventListener('change', () => {
 const f = elNewDocFile.files && elNewDocFile.files[0];
 elNewDocFormat.value = f ? detectFileFormat(f.name) : 'PDF';
 });
 
 function openCreateScreen(from) {
+if (!canUploadDocs()) {
+showToast('Tu perfil solo tiene permisos de lectura y descarga.');
+return;
+}
 lastScreenBeforeCreate = from;
 elCreateDocForm.reset();
 elNewDocFormat.value = 'PDF';
 populateCreateAreaSelects();
+populateCreateCatalogSelects();
+updateNewDocCode();
+applyRolePermissions();
 showOnly(elCreate);
 }
 
@@ -950,7 +1269,7 @@ submitBtn.textContent = 'Guardando en Google Drive...';
 
 const newDoc = {
 id: nextId,
-code: generateNextCode(elNewDocCategory.value),
+code: generateNextCode(elNewDocCategory.value, elNewDocType.value),
 title: document.getElementById('new-doc-title').value.trim(),
 category: elNewDocCategory.value,
 format: elNewDocFormat.value || 'PDF',
@@ -1039,6 +1358,7 @@ driveUrl: String(row.driveUrl || ''),
 badgeColor: String(row.badgeColor || 'bg-skyPastel-bg text-skyPastel-text'),
 }));
 DOCUMENTS.splice(0, DOCUMENTS.length, ...cloudDocs);
+syncCatalogsFromDocs(cloudDocs);
 elWelcomeDocCount.textContent = `${DOCUMENTS.length} documentos disponibles`;
 populateParameterFilters();
 renderCategoryChips();
@@ -1052,8 +1372,9 @@ console.warn('Usando documentos de ejemplo (error al conectar con Sheets):', err
 
 // Inicialización
 elWelcomeDocCount.textContent = `${DOCUMENTS.length} documentos disponibles`;
+syncCatalogsFromDocs(DOCUMENTS);
+applyRolePermissions();
 populateParameterFilters();
-updateModeButtons();
 loadDocumentsFromCloud();
 </script>
 </body>

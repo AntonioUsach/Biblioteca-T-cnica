@@ -104,12 +104,12 @@ img {
 }
 
 /* 3. Layout y posicionamiento */
-.hidden { display: none; }
 .block { display: block; }
 .inline-block { display: inline-block; }
 .flex { display: flex; }
 .inline-flex { display: inline-flex; }
 .grid { display: grid; }
+.hidden { display: none; }
 
 .flex-col { flex-direction: column; }
 .flex-wrap { flex-wrap: wrap; }
@@ -232,6 +232,8 @@ img {
 .bg-skyPastel-bg\/40 { background-color: rgba(191, 216, 235, 0.4); }
 .bg-mintPastel-bg { background-color: #CBE7DC; }
 .bg-lavenderPastel-bg { background-color: #E6DCF5; }
+.bg-peachPastel-bg { background-color: #F9DEC9; }
+.bg-rosePastel-bg { background-color: #FAD2D9; }
 
 .text-ink { color: #1F242D; }
 .text-inkMuted { color: #5A6270; }
@@ -241,6 +243,8 @@ img {
 .text-skyPastel-text { color: #1E3A5F; }
 .text-mintPastel-text { color: #1B4332; }
 .text-lavenderPastel-text { color: #3F2B63; }
+.text-peachPastel-text { color: #6B3410; }
+.text-rosePastel-text { color: #7A1C2E; }
 
 /* 7. Bordes, radios y sombras */
 .border { border-width: 1px; }
@@ -333,6 +337,7 @@ img {
 
 @media (min-width: 768px) {
   .md\:block { display: block; }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1024px) {
