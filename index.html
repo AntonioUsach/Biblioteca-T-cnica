@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>NubeDoc — Visor de Documentación en la Nube</title>
+<link rel="icon" type="image/png" href="Logo TGN_Color.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -479,9 +480,11 @@ Crea o elimina opciones para los menús desplegables de Equipo o sector, Tipo de
 
 <script>
 // =========================================================
-// CONFIGURACIÓN GOOGLE APPS SCRIPT (Drive + Sheets)
+// CONFIGURACIÓN GOOGLE APPS SCRIPT (vía puente /api/docs en Vercel)
 // =========================================================
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzK4fzvdmWMgv84BHcnnO1UI8aao9MuG0kW32iVuyMAvZn_PjKKUhD0jqV6xBG3yCbPLw/exec';
+const IS_LOCAL_PREVIEW = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+const API_ENDPOINT = IS_LOCAL_PREVIEW ? GAS_API_URL : '/api/docs';
 
 // =========================================================
 // ESTRUCTURA DE ÁREAS Y SUBSECCIONES
@@ -1283,8 +1286,11 @@ summary: document.getElementById('new-doc-summary').value.trim(),
 driveUrl: document.getElementById('new-doc-link').value.trim(),
 };
 
-if (fileObj && fileObj.size > 25 * 1024 * 1024) {
-showToast('El archivo supera el límite recomendado de 25 MB para subir vía web.');
+const maxUploadBytes = IS_LOCAL_PREVIEW ? 25 * 1024 * 1024 : 3 * 1024 * 1024;
+if (fileObj && fileObj.size > maxUploadBytes) {
+showToast(IS_LOCAL_PREVIEW
+? 'El archivo supera el límite recomendado de 25 MB.'
+: 'Para archivos mayores a 3 MB en Vercel, súbelo a Drive y pega el enlace abajo.');
 submitBtn.disabled = false;
 submitBtn.textContent = originalBtnText;
 return;
@@ -1310,19 +1316,35 @@ console.error('Error leyendo archivo:', err);
 }
 
 try {
-await fetch(GAS_API_URL, {
+if (IS_LOCAL_PREVIEW) {
+await fetch(API_ENDPOINT, {
 method: 'POST',
 mode: 'no-cors',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 body: JSON.stringify({ ...newDoc, ...filePayload }),
 });
 showToast(`Documento "${newDoc.code}" enviado a Google Drive`);
+} else {
+const res = await fetch(API_ENDPOINT, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ ...newDoc, ...filePayload }),
+});
+const result = await res.json();
+if (!res.ok || result.status !== 'ok') {
+throw new Error(result.message || 'Error al guardar en Drive');
+}
+if (result.driveUrl) {
+newDoc.driveUrl = result.driveUrl;
+}
+showToast(`Documento "${newDoc.code}" guardado en Google Drive`);
+}
 setTimeout(async () => {
 await loadDocumentsFromCloud();
 if (!DOCUMENTS.some((d) => d.code === newDoc.code)) {
 setTimeout(() => loadDocumentsFromCloud(), 4000);
 }
-}, 4000);
+}, 3000);
 } catch (err) {
 console.warn('No se pudo conectar con Google Apps Script:', err);
 showToast(`Guardado localmente (sin conexión a Drive): "${newDoc.code}"`);
@@ -1339,7 +1361,7 @@ openDocumentsView(newDoc.category);
 // Sincronización inicial con Google Sheets
 async function loadDocumentsFromCloud() {
 try {
-const res = await fetch(GAS_API_URL);
+const res = await fetch(API_ENDPOINT);
 const json = await res.json();
 if (json && json.status === 'ok' && Array.isArray(json.data) && json.data.length > 0) {
 const cloudDocs = json.data.map((row, idx) => ({
